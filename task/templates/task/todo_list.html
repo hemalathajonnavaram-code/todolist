@@ -1,0 +1,112 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7fb">
+    <title>Taskflow — your day, in order</title>
+    <link rel="stylesheet" href="{% static 'task/board.css' %}">
+    <script src="{% static 'task/board.js' %}" defer></script>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <a class="brand" href="/" aria-label="Taskflow home">
+                <span class="brand-mark" aria-hidden="true">✓</span>
+                <span>taskflow</span>
+            </a>
+            <span class="topbar-note"><span class="live-dot"></span> A little progress goes a long way</span>
+        </header>
+
+        <main class="layout">
+            <section class="intro">
+                <p class="eyebrow">YOUR PERSONAL SPACE</p>
+                <h1>Make room for<br><span>what matters.</span></h1>
+                <p class="intro-copy">A clear list, a calmer mind. Capture your next step and keep your day moving.</p>
+                <div class="date-chip"><span aria-hidden="true">✦</span> One task at a time</div>
+            </section>
+
+            <section class="board" aria-labelledby="board-title">
+                <div class="board-heading">
+                    <div>
+                        <p class="eyebrow">THE BOARD</p>
+                        <h2 id="board-title">Your tasks</h2>
+                    </div>
+                    <div class="task-count" aria-live="polite">
+                        <strong id="remaining-count">—</strong>
+                        <span>left to do</span>
+                    </div>
+                </div>
+
+                <div class="stats" aria-label="Task summary">
+                    <div class="stat-card"><span class="stat-icon total-icon">✳</span><span class="stat-label">Total</span><strong id="total-count">0</strong></div>
+                    <div class="stat-card"><span class="stat-icon done-icon">✓</span><span class="stat-label">Completed</span><strong id="completed-count">0</strong></div>
+                    <div class="stat-card"><span class="stat-icon open-icon">◷</span><span class="stat-label">In progress</span><strong id="open-count">0</strong></div>
+                </div>
+
+                <form id="task-form" class="task-form">
+                    <div class="form-heading">
+                        <div>
+                            <span class="form-kicker" id="form-kicker">A NEW BEGINNING</span>
+                            <h3 id="form-title">Add a task</h3>
+                        </div>
+                        <span class="form-sparkle" aria-hidden="true">✦</span>
+                    </div>
+                    <label class="sr-only" for="task-title">Task title</label>
+                    <input id="task-title" name="title" type="text" maxlength="200" placeholder="What would you like to get done?" required>
+                    <label class="sr-only" for="task-description">Description</label>
+                    <textarea id="task-description" name="description" rows="2" placeholder="Add a few details (optional)"></textarea>
+                    <div class="form-row">
+                        <div class="field-group">
+                            <label for="task-due-date">Due date</label>
+                            <input id="task-due-date" name="due_date" type="date">
+                        </div>
+                        <div class="field-group">
+                            <label for="task-priority">Priority</label>
+                            <select id="task-priority" name="priority">
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                    </div>
+                    <label class="check-row" for="task-completed">
+                        <input id="task-completed" name="completed" type="checkbox">
+                        <span class="custom-check" aria-hidden="true"></span>
+                        <span>Already completed</span>
+                    </label>
+                    <div class="form-actions">
+                        <button class="primary-button" id="save-button" type="submit"><span aria-hidden="true">＋</span> Create task</button>
+                        <button class="text-button" id="cancel-edit" type="button" hidden>Cancel edit</button>
+                    </div>
+                    <p class="form-error" id="form-error" role="alert" hidden></p>
+                </form>
+
+                <div class="list-toolbar">
+                    <div class="filter-tabs" role="group" aria-label="Filter tasks">
+                        <button class="filter-tab active" type="button" data-filter="all">All</button>
+                        <button class="filter-tab" type="button" data-filter="active">To do</button>
+                        <button class="filter-tab" type="button" data-filter="completed">Done</button>
+                    </div>
+                    <label class="search-box">
+                        <span aria-hidden="true">⌕</span>
+                        <span class="sr-only">Search tasks</span>
+                        <input id="task-search" type="search" placeholder="Search">
+                    </label>
+                </div>
+
+                <div id="task-list" class="task-list" aria-live="polite" aria-busy="true"></div>
+                <div id="empty-state" class="empty-state" hidden>
+                    <div class="empty-art" aria-hidden="true">✿</div>
+                    <h3 id="empty-title">A fresh start</h3>
+                    <p id="empty-copy">Add your first task above and watch your list take shape.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer"><span>Small steps count.</span><span>Made for your next good day <span aria-hidden="true">✦</span></span></footer>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+</body>
+</html>
